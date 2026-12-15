@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-angular
+  namespace: dev
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: frontend-angular
+
+  template:
+    metadata:
+      labels:
+        app: frontend-angular
+
+    spec:
+      containers:
+        - name: myprofile
+          image: myprofile:1.0.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
