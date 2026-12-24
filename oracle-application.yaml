@@ -3,13 +3,14 @@ kind: Application
 metadata:
   name: oracle-db
   namespace: argocd
+
 spec:
   project: dev-project
 
   source:
     repoURL: https://github.com/hernanflore363/kubernetes-dev.git
     targetRevision: main
-    path: kubernetes/oracle
+    path: demo/oracle
 
   destination:
     server: https://kubernetes.default.svc
