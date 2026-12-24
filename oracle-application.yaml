@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: oracle-db
+  namespace: argocd
+spec:
+  project: dev-project
+
+  source:
+    repoURL: https://github.com/USUARIO/REPOSITORIO.git
+    targetRevision: main
+    path: kubernetes/oracle
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dev
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=false
